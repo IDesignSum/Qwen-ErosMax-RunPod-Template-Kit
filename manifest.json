@@ -1,0 +1,27 @@
+{
+  "name": "Qwen 2.1 + Eros Max RunPod Template",
+  "base_image": "docker.io/nomadoor/comfy-with-comfyui-runpod:latest",
+  "profile": "qwen-image-2-1",
+  "comfy_dir": "/opt/ComfyUI",
+  "python_comfy": "/opt/venv/bin/python",
+  "python_jupyter": "/opt/jupyter-venv/bin/python",
+  "data_dir": "/workspace Network Volume (base falls back to /data)",
+  "ports": {
+    "comfyui": 8188,
+    "filebrowser_quantum": 8080,
+    "jupyterlab": 8888
+  },
+  "workflows": [
+    "Qwen21_Reference_Edit_Current_Profile.json",
+    "Qwen21_Uncensored_BF16_Ref3Image.json",
+    "ErosMax_2Pass_I2V_READY.json",
+    "all original qwen-image-2-1 profile workflows are retained from base image"
+  ],
+  "qwen_uncensored_files": [
+    "diffusion_models/qwen-image-2.1-UC-BF16.gguf",
+    "text_encoders/qwen3vl_8b_bf16.safetensors",
+    "vae/qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "eros_installer_source": "user-saved ErosMax_MASTER_INSTALLER.sh (2026-12-09), adapted only for /opt/ComfyUI and $DATA_DIR/models",
+  "first_boot": "original qwen profile; then eros max/h3 install; then uncensored qwen bf16 gguf install; original ComfyUI launch remains inherited"
+}
