@@ -9,6 +9,24 @@ mkdir -p "$DATA_DIR/runpod-boot" "$MODEL_DIR" "$CUSTOM" "$WF_DIR"
 exec > >(tee -a "$LOG") 2>&1
 echo "=== Qwen + Eros Max extension ==="; echo "COMFY_DIR=$COMFY_DIR DATA_DIR=$DATA_DIR"
 [[ -f "$COMFY_DIR/main.py" ]] || { echo "ComfyUI not found: $COMFY_DIR"; exit 2; }
+
+# These extensions must exist before the inherited bootstrap launches ComfyUI.
+# Install/check them before the add-on completion-marker shortcut.
+ensure_custom_node() {
+  local name="$1" url="$2" path="$CUSTOM/$name"
+  if [[ -d "$path/.git" ]]; then
+    echo "[OK] Custom node already present: $name"
+  elif [[ -e "$path" ]]; then
+    echo "ERROR: $path exists but is not a Git checkout; refusing to overwrite it."
+    exit 9
+  else
+    echo "[INSTALL] Custom node: $name"
+    git clone --depth 1 "$url" "$path"
+  fi
+}
+ensure_custom_node "comfyui-manager" "https://github.com/Comfy-Org/ComfyUI-Manager.git"
+ensure_custom_node "comfyui-batch-image-processing" "https://github.com/dchuk/comfyui-batch-image-processing.git"
+
 expected=(
  "$MODEL_DIR/diffusion_models/qwen-image-2.1-UC-BF16.gguf"
  "$MODEL_DIR/text_encoders/qwen3vl_8b_bf16.safetensors"
@@ -22,6 +40,8 @@ expected=(
  "$MODEL_DIR/h3_adaln/h3_silu_temb_grid.safetensors"
 )
 node_dirs=(
+ "$CUSTOM/comfyui-manager"
+ "$CUSTOM/comfyui-batch-image-processing"
  "$CUSTOM/ComfyUI-H3-PowerLoraStack"
  "$CUSTOM/ComfyUI_Nvidia_VFX_Nodes"
  "$CUSTOM/ComfyUI-Lokken-VideoTools"
