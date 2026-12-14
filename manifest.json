@@ -11,6 +11,10 @@
     "filebrowser_quantum": 8080,
     "jupyterlab": 8888
   },
+  "prelaunch_custom_nodes": [
+    "Comfy-Org/ComfyUI-Manager",
+    "dchuk/comfyui-batch-image-processing"
+  ],
   "workflows": [
     "Qwen21_Reference_Edit_Current_Profile.json",
     "Qwen21_Uncensored_BF16_Ref3Image.json",
@@ -23,5 +27,5 @@
     "vae/qwen_image_2.1_vae_bf16.safetensors"
   ],
   "eros_installer_source": "user-saved ErosMax_MASTER_INSTALLER.sh (2026-12-09), adapted only for /opt/ComfyUI and $DATA_DIR/models",
-  "first_boot": "original qwen profile; then eros max/h3 install; then uncensored qwen bf16 gguf install; original ComfyUI launch remains inherited"
+  "first_boot": "original qwen profile; then Eros/H3 and uncensored Qwen add-ons; ComfyUI-Manager and Batch Image Processing are installed before the inherited ComfyUI launcher starts"
 }
