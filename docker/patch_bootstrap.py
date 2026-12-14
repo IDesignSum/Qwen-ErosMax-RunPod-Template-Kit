@@ -32,8 +32,24 @@ post = '        setup(boot)\n'
 if s.count(post) != 1:
     raise SystemExit('Base bootstrap setup(boot) point changed; refusing unsafe patch.')
 post_insert = '''        setup(boot)
-        subprocess.run(["/bin/bash", "/opt/runpod-extended/install-extras.sh"],
-                       env=os.environ.copy(), check=True)
+        # Add-on installation is deliberately non-fatal to the base Qwen
+        # profile. A failed optional model/node download must not prevent the
+        # original ComfyUI launcher or the Jupyter/File Browser sidecars from
+        # starting. Full stderr/stdout is captured by install-extras.sh.
+        extras_env = os.environ.copy()
+        extras_env.setdefault("DATA_DIR", str(config.data_dir))
+        extras_result = subprocess.run(
+            ["/bin/bash", "/opt/runpod-extended/install-extras.sh"],
+            env=extras_env, check=False,
+        )
+        if extras_result.returncode:
+            print(
+                "WARNING: Qwen/Eros Max add-on setup returned "
+                f"{extras_result.returncode}. Continuing with the original "
+                "Qwen profile. Inspect "
+                f"{config.data_dir}/runpod-boot/qwen-erosmax-install.log "
+                "for the exact failed step."
+            )
 '''
 s = s.replace(post, post_insert, 1)
 p.write_text(s)
