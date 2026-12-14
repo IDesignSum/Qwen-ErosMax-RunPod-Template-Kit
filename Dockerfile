@@ -1,7 +1,7 @@
 # Derived from the exact image that already provisions the user's Qwen profile.
 FROM docker.io/nomadoor/comfy-with-comfyui-runpod:latest
 USER root
-ENV PROFILE=qwen-image-2-1 COMFY_DIR=/opt/ComfyUI JUPYTER_ENABLE_LAB=yes
+ENV PROFILE=qwen-image-2-1 COMFY_DIR=/opt/ComfyUI JUPYTER_ENABLE_LAB=yes ENABLE_MANAGER=1
 
 # Isolate Jupyter dependencies from ComfyUI's CUDA/PyTorch environment.
 RUN uv venv /opt/jupyter-venv --python /opt/venv/bin/python && \
