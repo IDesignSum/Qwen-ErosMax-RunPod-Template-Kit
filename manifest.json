@@ -11,8 +11,8 @@
     "filebrowser_quantum": 8080,
     "jupyterlab": 8888
   },
+  "manager": "Built into the base RunPod image; enabled by ENABLE_MANAGER=1 before ComfyUI launch.",
   "prelaunch_custom_nodes": [
-    "Comfy-Org/ComfyUI-Manager",
     "dchuk/comfyui-batch-image-processing"
   ],
   "workflows": [
@@ -27,5 +27,5 @@
     "vae/qwen_image_2.1_vae_bf16.safetensors"
   ],
   "eros_installer_source": "user-saved ErosMax_MASTER_INSTALLER.sh (2026-12-09), adapted only for /opt/ComfyUI and $DATA_DIR/models",
-  "first_boot": "original qwen profile; then Eros/H3 and uncensored Qwen add-ons; ComfyUI-Manager and Batch Image Processing are installed before the inherited ComfyUI launcher starts"
+  "first_boot": "original Qwen profile with built-in ComfyUI-Manager enabled; then Eros/H3 and uncensored Qwen add-ons, including Batch Image Processing before the inherited ComfyUI launcher starts"
 }
