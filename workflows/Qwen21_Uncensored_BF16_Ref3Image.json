@@ -599,20 +599,21 @@
     },
     {
       "id": 75,
-      "type": "BatchImageLoader",
+      "type": "LoadImage",
       "pos": [
         -518.7472916938443,
         539.8106089450907
       ],
       "size": [
-        390,
-        300
+        359.01551006770615,
+        369.0992040445244
       ],
       "flags": {},
       "order": 7,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "BatchImageLoader"
+        "Node name for S&R": "LoadImage",
+        "cnr_id": "comfy-core"
       },
       "inputs": [],
       "outputs": [
@@ -624,61 +625,18 @@
           ]
         },
         {
-          "name": "INPUT_DIRECTORY",
-          "type": "STRING",
-          "links": null
-        },
-        {
-          "name": "INPUT_BASE_NAME",
-          "type": "STRING",
-          "links": null
-        },
-        {
-          "name": "INPUT_FILE_TYPE",
-          "type": "STRING",
-          "links": null
-        },
-        {
-          "name": "FILENAME",
-          "type": "STRING",
-          "links": null
-        },
-        {
-          "name": "INDEX",
-          "type": "INT",
-          "links": null
-        },
-        {
-          "name": "TOTAL_COUNT",
-          "type": "INT",
-          "links": null
-        },
-        {
-          "name": "STATUS",
-          "type": "STRING",
-          "links": null
-        },
-        {
-          "name": "BATCH_COMPLETE",
-          "type": "BOOLEAN",
-          "links": null
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
         }
       ],
       "widgets_values": [
-        "/opt/ComfyUI/input/batch_image",
-        "All Images",
-        "Reset",
-        "Stop on error",
-        "*.png,*.jpg,*.jpeg,*.webp",
-        0
+        "qwen_image_2_1_ref2image_input_2.webp",
+        "image"
       ],
       "widgets_values_named": {
-        "directory": "/opt/ComfyUI/input/batch_image",
-        "filter_preset": "All Images",
-        "iteration_mode": "Reset",
-        "error_handling": "Stop on error",
-        "custom_pattern": "*.png,*.jpg,*.jpeg,*.webp",
-        "start_index": 0
+        "image": "qwen_image_2_1_ref2image_input_2.webp",
+        "upload": "image"
       }
     }
   ],
